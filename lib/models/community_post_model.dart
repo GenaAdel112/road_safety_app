@@ -1,0 +1,91 @@
+import 'package:road_safety_app/l10n/app_strings.dart';
+
+/// Represents a community road-hazard update card in the feed.
+class CommunityPostModel {
+  const CommunityPostModel({
+    required this.id,
+    required this.authorInitials,
+    required this.authorName,
+    required this.timeAgo,
+    required this.location,
+    required this.tag,
+    required this.description,
+    required this.likesCount,
+    required this.approvesCount,
+    required this.sharesCount,
+    this.authorNameAr,
+    this.timeAgoAr,
+    this.locationAr,
+    this.tagAr,
+    this.descriptionAr,
+    this.imageAssetPath,
+    this.isLiked = false,
+    this.isApproved = false,
+    this.isAiVerified = false,
+  });
+
+  final String id;
+  final String authorInitials;
+  final String authorName;
+  final String timeAgo;
+  final String location;
+  final String tag;
+  final String description;
+  final String? authorNameAr;
+  final String? timeAgoAr;
+  final String? locationAr;
+  final String? tagAr;
+  final String? descriptionAr;
+  final String? imageAssetPath;
+  final int likesCount;
+  final int approvesCount;
+  final int sharesCount;
+  final bool isLiked;
+  final bool isApproved;
+  final bool isAiVerified;
+
+  String localizedAuthorName(bool ar) =>
+      ar ? (authorNameAr ?? authorName) : authorName;
+
+  String localizedTimeAgo(bool ar) =>
+      ar ? (timeAgoAr ?? AppStrings.timeAgoLabel(ar, timeAgo)) : timeAgo;
+
+  String localizedLocation(bool ar) =>
+      ar ? (locationAr ?? AppStrings.locationLabel(ar, location)) : location;
+
+  String localizedTag(bool ar) =>
+      ar ? (tagAr ?? AppStrings.hazardType(ar, tag)) : tag;
+
+  String localizedDescription(bool ar) =>
+      ar ? (descriptionAr ?? description) : description;
+
+  CommunityPostModel copyWith({
+    int? likesCount,
+    int? approvesCount,
+    int? sharesCount,
+    bool? isLiked,
+    bool? isApproved,
+  }) {
+    return CommunityPostModel(
+      id: id,
+      authorInitials: authorInitials,
+      authorName: authorName,
+      timeAgo: timeAgo,
+      location: location,
+      tag: tag,
+      description: description,
+      authorNameAr: authorNameAr,
+      timeAgoAr: timeAgoAr,
+      locationAr: locationAr,
+      tagAr: tagAr,
+      descriptionAr: descriptionAr,
+      imageAssetPath: imageAssetPath,
+      likesCount: likesCount ?? this.likesCount,
+      approvesCount: approvesCount ?? this.approvesCount,
+      sharesCount: sharesCount ?? this.sharesCount,
+      isLiked: isLiked ?? this.isLiked,
+      isApproved: isApproved ?? this.isApproved,
+      isAiVerified: isAiVerified,
+    );
+  }
+}
